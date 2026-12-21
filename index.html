@@ -196,7 +196,14 @@ function base(){
 }
 const nm=(i)=>S.players[i].name.trim()||('Giocatore '+(i+1));
 const maxImp=()=>Math.max(1,Math.floor((S.players.length-1)/2));
-function save(){store.set('players',S.players);store.set('nImp',S.nImp);store.set('cat',S.cat);store.set('hintOn',S.hintOn)}
+function save(){store.set('players',S.players);store.set('nImp',S.nImp);store.set('cat',S.cat);store.set('hintOn',S.hintOn);
+  /* partita in corso: salvata sul telefono a ogni passaggio, cancellata quando si esce */
+  store.set('game',S.g&&S.screen!='home'&&S.screen!='setup'?{screen:S.screen,g:S.g}:null)}
+/* riprende la partita salvata; una carta lasciata aperta torna coperta, per non mostrarla a chi ha il telefono */
+function resume(){const sv=store.get('game',null);if(!sv||!sv.g||!sv.screen)return {};
+  const g=sv.g;if(sv.screen=='deal'){g.phase='pass';g.seen=false}
+  if(!Array.isArray(g.imps)||g.imps.some(i=>i>=store.get('players',[]).length))return {};
+  return {screen:sv.screen,g,sheet:null}}
 
 function newGame(){
   const n=S.players.length,k=Math.min(S.nImp,maxImp());
@@ -304,6 +311,7 @@ function end(){
     <div class="grow"></div><button class="btn" data-a="again">Nuova parola, stessi giocatori</button><button class="btn alt" data-a="setup">Cambia giocatori</button>`}
 
 function render(){
+  save();
   const v={home,setup,deal,start,vote,reveal,end}[S.screen]||home;
   $('#app').innerHTML=v();bindCard();window.scrollTo(0,0);
 }
@@ -358,7 +366,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- avvio (riprende la partita dopo un aggiornamento) ---------- */
 const hot=window.claude?.hot;
-function boot(d){S=Object.assign(base(),d&&d.screen?d:{});render()}
+function boot(d){S=Object.assign(base(),d&&d.screen?d:resume());if(S.g)wake();render()}
 hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 /* installazione offline (solo sul sito pubblicato, non nell'anteprima) */
