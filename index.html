@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Secret Word</title>
+<meta name="claude:search" content="Secret Word è un gioco di gruppo dell'impostore da giocare passando un solo telefono. Si scelgono i giocatori con avatar cartoon DiceBear, il numero di impostori e la categoria da un menu a tendina, tra oltre 2000 parole in 52 categorie; ognuno scopre in segreto la parola tenendo premuta la carta, mentre l'impostore riceve solo un indizio vago. Grafica colorata da party game, giro di indizi, voto ed esito finale.">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd23f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Secret Word">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#221f45);--card:light-dark(#fff,#2f2b5c);--ink:light-dark(#1d1b3a,#fff7e0);--line:light-dark(#1d1b3a,#0d0b22);--soft:light-dark(#fff3c4,#3a3670);--acc:#ff4d6d;--sup:#12b5a5;--mute:light-dark(#5a5677,#c9c4ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:block;width:100%;min-height:56px;border:3px solid var(--line);border-radius:18px;background:var(--acc);color:#fff;font:800 20px "Baloo 2",sans-serif;box-shadow:0 5px 0 var(--line);padding:8px 16px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.alt{background:var(--card);color:var(--ink)}.btn.tl{background:var(--sup)}
+.btn:disabled{opacity:.45;transform:none;box-shadow:0 5px 0 var(--line)}
+:focus-visible{outline:3px solid var(--sup);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:540px;margin:0 auto;padding:16px 16px 32px;display:flex;flex-direction:column;gap:16px;min-height:100dvh}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:44px;height:44px;border-radius:12px;border:3px solid var(--line)}
+.top b{font:800 24px "Baloo 2",sans-serif;flex:1}
+.top button{border:3px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 12px;font-weight:800}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--line)}
+.panel h3{font-size:22px;margin-bottom:10px}
+.hero{display:grid;place-items:center;text-align:center;gap:14px;padding:8px 0}
+.hero img{width:min(62vw,260px);aspect-ratio:1;border-radius:36px;border:4px solid var(--line);box-shadow:0 8px 0 var(--line);transform:rotate(-3deg)}
+.hero h1{font-size:52px}
+.hero p{margin:0;max-width:34ch;font-weight:700}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:center;font-weight:700}
+.steps i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font:800 18px "Baloo 2";display:grid;place-items:center;font-style:normal;border:3px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px}
+.row .lab{flex:1;font-weight:800}
+.step{display:flex;align-items:center;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
+.step button{width:48px;height:48px;border:0;background:var(--card);font:800 26px "Baloo 2"}
+.step span{min-width:52px;text-align:center;font:800 26px "Baloo 2"}
+.plist{display:grid;gap:10px}
+.pl{display:flex;align-items:center;gap:10px}
+.av{flex:none;border:3px solid var(--line);border-radius:50%;padding:0;background:none;width:52px;height:52px;overflow:hidden;display:block}
+.av svg{display:block;width:100%;height:100%}
+.pl input{flex:1;min-height:50px;font:700 16px Nunito;border:3px solid var(--line);border-radius:14px;padding:0 12px;background:var(--soft);color:var(--ink)}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:3px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;background:var(--card);font-weight:800}
+.chip[aria-pressed=true]{background:var(--sup);color:#fff}
+.sw{width:58px;height:34px;border-radius:999px;border:3px solid var(--line);background:var(--soft);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--line);transition:.2s}
+.sw[aria-checked=true]{background:var(--sup)}.sw[aria-checked=true]::after{left:27px;background:#fff}
+</style>
+<main id="app"><p>Caricamento…</p></main>
+
+<style>
+.center{text-align:center;display:grid;gap:14px;justify-items:center}
+.who{font-size:44px}
+.bigav{width:150px;height:150px;border-width:4px}
+.prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prog i{width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.prog i.on{background:var(--acc)}
+.card{width:100%;aspect-ratio:3/4;max-height:56dvh;border:4px solid var(--line);border-radius:28px;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;box-shadow:0 8px 0 var(--line);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;position:relative;overflow:hidden}
+.card .back,.card .front{grid-area:1/1;display:grid;gap:10px;justify-items:center}
+.card .front{visibility:hidden}
+.card.show{background:var(--card);color:var(--ink)}
+.card.show .front{visibility:visible}.card.show .back{visibility:hidden}
+.card .back .big{font-size:30px}
+.card .lock{width:84px;height:84px}
+.cat{background:var(--sup);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;border:3px solid var(--line)}
+.word{font:800 clamp(38px,11vw,58px)/1 "Baloo 2";overflow-wrap:anywhere}
+.imp{color:var(--acc)}
+label.sel{display:block;position:relative}
+label.sel::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:3px solid var(--line);border-bottom:3px solid var(--line);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select{width:100%;min-height:54px;appearance:none;-webkit-appearance:none;border:3px solid var(--line);border-radius:16px;background:var(--soft);color:var(--ink);font:800 17px Nunito,sans-serif;padding:0 48px 0 14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sub{font-weight:800;font-size:20px}
+.order{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.order span{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:800}
+.order .av{width:34px;height:34px;border-width:2px}
+.order b{font-family:"Baloo 2"}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.vp{border:3px solid var(--line);border-radius:20px;background:var(--card);padding:12px 8px;display:grid;justify-items:center;gap:6px;font-weight:800;box-shadow:0 4px 0 var(--line);min-height:44px}
+.vp .av{width:72px;height:72px}
+.vp.out{opacity:.35;pointer-events:none}
+.sheet{position:fixed;inset:0;background:rgb(13 11 34/.55);display:grid;place-items:end center;padding:16px;z-index:9}
+.sheet .panel{width:100%;max-width:520px;display:grid;gap:12px;text-align:center;justify-items:center;margin-bottom:env(safe-area-inset-bottom)}
+.banner{width:100%;border:4px solid var(--line);border-radius:24px;padding:18px;text-align:center;color:#fff;box-shadow:0 6px 0 var(--line)}
+.banner.civ{background:var(--sup)}.banner.imp{background:var(--acc)}
+.banner h2{font-size:40px}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.wob{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(3deg) translateY(-4px)}}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:0}
+.grow{flex:1}
+</style>
+
+<script src="dicebear.js"></script>
+<script src="words.js"></script>
+<script>
+{
+const CATS=Object.keys(WORDS);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem('sw_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sw_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- avatar cartoon: animali e mostri in SVG ---------- */
+const BG=['#ff6b6b','#4d96ff','#3bceac','#ff9f1c','#f15bb5','#8ac926','#00bbf9','#ffd23f','#9b5de5','#ff8fab'];
+const L='#1d1b3a',W='#fff',st=`stroke="${L}" stroke-width="3.5" stroke-linejoin="round"`;
+const star=(cx,cy,r1,r2,n)=>'M'+Array.from({length:n*2},(_,i)=>{const r=i%2?r2:r1,a=Math.PI*i/n;return (cx+r*Math.sin(a)).toFixed(1)+' '+(cy-r*Math.cos(a)).toFixed(1)}).join(' L')+'Z';
+const C=(x,y,r,f,s=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s?st:''}/>`;
+const E=(x,y,rx,ry,f,s=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${s?st:''}/>`;
+const P=(d,f,s=1)=>`<path d="${d}" fill="${f}" ${s?st:''}/>`;
+const head=f=>C(50,58,30,f);
+/* ogni specie: nome, colori del pelo, disegno; ey/my = altezza occhi/bocca, dx = distanza occhi */
+const SP=[
+ {n:'Gatto',c:['#f4a261','#b8b8c8','#4a4a5e','#ffe0bd'],d:f=>P('M23 46 L27 14 L47 32Z M77 46 L73 14 L53 32Z',f)+P('M28 38 L30 22 L40 32Z M72 38 L70 22 L60 32Z','#ff9fb2',0)+head(f)+P('M46 63 L54 63 L50 68Z','#ff7a9a')+'<path d="M22 64h14M22 70l14-3M78 64H64M78 70l-14-3" stroke="'+L+'" stroke-width="2.5" stroke-linecap="round"/>',ey:52,my:72},
+ {n:'Cane',c:['#d4a373','#f2e8cf','#8d5524','#c9ada7'],d:f=>head(f)+E(21,56,9,18,'#6f4518')+E(79,56,9,18,'#6f4518')+E(50,65,6,4.5,L),ey:51,my:74},
+ {n:'Volpe',c:['#f77f00','#e85d04','#fb8500'],d:f=>P('M22 44 L24 12 L46 30Z M78 44 L76 12 L54 30Z',f)+P('M20 42 Q50 28 80 42 Q78 76 50 90 Q22 76 20 42Z',f)+P('M22 54 Q38 66 50 89 Q28 78 22 54Z M78 54 Q62 66 50 89 Q72 78 78 54Z',W,0)+C(50,72,4,L,0),ey:52,my:80,dx:12},
+ {n:'Orso',c:['#9c6644','#7f5539','#b08968'],d:f=>C(25,32,11,f)+C(75,32,11,f)+C(25,32,5,'#e6ccb2',0)+C(75,32,5,'#e6ccb2',0)+head(f)+E(50,70,14,10,'#e6ccb2')+E(50,64,6,4,L,0),ey:50,my:74},
+ {n:'Panda',c:[W],d:f=>C(25,32,11,L)+C(75,32,11,L)+head(f)+'<ellipse cx="39" cy="54" rx="8" ry="10" transform="rotate(-25 39 54)" fill="'+L+'"/><ellipse cx="61" cy="54" rx="8" ry="10" transform="rotate(25 61 54)" fill="'+L+'"/>'+E(50,66,5,3.5,L,0),ey:53,my:74,ec:W},
+ {n:'Rana',c:['#70e000','#38b000','#9ef01a'],d:f=>C(33,34,13,f)+C(67,34,13,f)+E(50,62,37,25,f),ey:33,my:68,dx:17,big:1},
+ {n:'Maiale',c:['#ffafcc','#ffc8dd','#f4acb7'],d:f=>P('M24 42 L26 18 L44 34Z M76 42 L74 18 L56 34Z',f)+head(f)+E(50,66,12,8,'#ff8fab')+E(46,66,2,3,L,0)+E(54,66,2,3,L,0),ey:50,my:80},
+ {n:'Coniglio',c:[W,'#e5e5e5','#d6ccc2'],d:f=>E(38,20,8,22,f)+E(62,20,8,22,f)+E(38,22,3.5,14,'#ffafcc',0)+E(62,22,3.5,14,'#ffafcc',0)+head(f)+P('M47 63 L53 63 L50 66Z','#ff7a9a'),ey:52,my:72},
+ {n:'Gufo',c:['#a47148','#7f5539','#bc8a5f'],d:f=>P('M22 40 L26 18 L40 32Z M78 40 L74 18 L60 32Z',f)+E(50,60,30,30,f)+C(38,52,13,W)+C(62,52,13,W)+P('M45 62 L55 62 L50 71Z','#ff9f1c'),ey:52,my:0,dx:12,big:1},
+ {n:'Leone',c:['#ffd166','#f6bd60'],d:f=>`<path d="${star(50,57,44,36,16)}" fill="#e76f51" ${st}/>`+head(f)+E(50,64,5,3.5,L,0),ey:52,my:72},
+ {n:'Scimmia',c:['#8d5524','#6f4518','#a0522d'],d:f=>C(20,58,10,f)+C(80,58,10,f)+C(20,58,5,'#f3d2a8',0)+C(80,58,5,'#f3d2a8',0)+head(f)+P('M30 60 Q30 42 41 45 Q50 49 59 45 Q70 42 70 60 Q72 84 50 84 Q28 84 30 60Z','#f3d2a8',0),ey:54,my:74},
+ {n:'Koala',c:['#adb5bd','#8d99ae','#ced4da'],d:f=>C(22,38,16,f)+C(78,38,16,f)+C(22,38,9,'#ffd6e0',0)+C(78,38,9,'#ffd6e0',0)+head(f)+E(50,63,7,10,L,0),ey:52,my:79},
+ {n:'Mostro',c:['#80ed99','#57cc99','#38d9a9'],d:f=>P('M30 36 L24 16 L40 30Z M70 36 L76 16 L60 30Z','#fff')+P('M20 70 Q16 30 50 26 Q84 30 80 70 Q78 90 50 90 Q22 90 20 70Z',f),ey:52,my:74,one:1},
+ {n:'Mostro peloso',c:['#9d4edd','#c77dff','#4361ee','#f72585'],d:f=>P('M30 34 Q22 22 26 10 Q34 22 40 30Z M70 34 Q78 22 74 10 Q66 22 60 30Z','#ffd23f')+`<path d="${star(50,58,33,27,22)}" fill="${f}" ${st}/>`,ey:53,my:72,fang:1},
+ {n:'Fantasma',c:[W,'#e0fbfc'],d:f=>P('M24 88 V52 Q24 22 50 22 Q76 22 76 52 V88 Q70 81 63 88 Q57 81 50 88 Q43 81 37 88 Q30 81 24 88Z',f),ey:50,my:68},
+ {n:'Alieno',c:['#b5e48c','#99d98c','#76c893'],d:f=>'<path d="M38 28 L30 10 M62 28 L70 10" stroke="'+L+'" stroke-width="3"/>'+C(30,10,5,'#ff4d6d')+C(70,10,5,'#ff4d6d')+P('M50 24 Q80 24 78 54 Q74 84 50 88 Q26 84 22 54 Q20 24 50 24Z',f),ey:54,my:74,alien:1}
+];
+function eyes(t,y,dx,col,o){
+  const a=50-dx,b=50+dx;
+  if(o.one)return C(50,y-4,15,W)+C(52,y-3,7,L,0)+C(55,y-6,2.5,W,0);
+  if(o.alien)return `<ellipse cx="${a}" cy="${y}" rx="9" ry="6" transform="rotate(25 ${a} ${y})" fill="${L}"/><ellipse cx="${b}" cy="${y}" rx="9" ry="6" transform="rotate(-25 ${b} ${y})" fill="${L}"/>`+C(a+3,y-2,2,W,0)+C(b-3,y-2,2,W,0);
+  if(o.big||t==1)return C(a,y,8.5,W)+C(b,y,8.5,W)+C(a+2,y+1,4,L,0)+C(b-2,y+1,4,L,0);
+  if(t==2)return `<path d="M${a-7} ${y+1} Q${a} ${y-6} ${a+7} ${y+1} M${b-7} ${y+1} Q${b} ${y-6} ${b+7} ${y+1}" fill="none" stroke="${col==W?W:L}" stroke-width="3.5" stroke-linecap="round"/>`;
+  if(t==3)return C(a,y,4.5,col,0)+`<path d="M${b-6} ${y} Q${b} ${y+5} ${b+6} ${y}" fill="none" stroke="${col==W?W:L}" stroke-width="3.5" stroke-linecap="round"/>`;
+  return C(a,y,4.5,col,0)+C(b,y,4.5,col,0)+C(a+1.5,y-1.5,1.4,col==W?L:W,0)+C(b+1.5,y-1.5,1.4,col==W?L:W,0);
+}
+function mouth(t,y,fang){
+  if(!y)return '';
+  const fg=fang?`<path d="M42 ${y+1} l3 6 l3 -5.5 M52 ${y+1} l3 6 l3 -6" fill="${W}" stroke="${L}" stroke-width="2" stroke-linejoin="round"/>`:'';
+  return [
+    `<path d="M40 ${y} Q50 ${y+11} 60 ${y}" fill="none" stroke="${L}" stroke-width="3.5" stroke-linecap="round"/>`,
+    `<path d="M39 ${y-1} Q50 ${y+17} 61 ${y-1}Z" fill="#c9184a" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>`,
+    `<path d="M40 ${y} Q50 ${y+10} 60 ${y}" fill="none" stroke="${L}" stroke-width="3.5" stroke-linecap="round"/><path d="M51 ${y+4} q6 0 6 6 q0 6 -6 6 q-6 0 -6 -6Z" fill="#ff7a9a" stroke="${L}" stroke-width="2.5"/>`,
+    `<ellipse cx="50" cy="${y+3}" rx="4" ry="5" fill="${L}"/>`,
+    `<path d="M40 ${y} Q50 ${y+11} 60 ${y}" fill="none" stroke="${L}" stroke-width="3.5" stroke-linecap="round"/>`
+  ][t]+(fang||t==4?(fang?fg:`<path d="M42 ${y+1} l3 6 l3 -5.5 M52 ${y+1} l3 6 l3 -6" fill="${W}" stroke="${L}" stroke-width="2" stroke-linejoin="round"/>`):'');
+}
+function avatarSvg(seed){
+  let s=seed>>>0||1;const r=n=>{s=(s*1103515245+12345)>>>0;return (s>>>8)%n};
+  const bg=BG[r(BG.length)],sp=SP[r(SP.length)],f=sp.c[r(sp.c.length)],e=r(4),m=r(5),ch=r(2);
+  let g=`<rect width="100" height="100" fill="${bg}"/>`+sp.d(f);
+  if(ch&&!sp.one&&!sp.alien)g+=C(32,sp.ey+12,5,'#ff7a9a',0).replace('/>',' opacity=".55"/>')+C(68,sp.ey+12,5,'#ff7a9a',0).replace('/>',' opacity=".55"/>');
+  g+=eyes(e,sp.ey,sp.dx||11,sp.ec||L,sp)+mouth(m,sp.my,sp.fang);
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${sp.n}">${g}</svg>`;
+}
+/* avatar DiceBear (libreria inclusa in dicebear.js, funziona anche offline) */
+const DB_STY=['bigSmile','adventurer','bottts','funEmoji','toonHead','thumbs'];
+function avatar(seed){
+  const s=seed>>>0;
+  try{if(window.DiceBear){const st=DB_STY[s%DB_STY.length],bg=BG[(s>>>3)%BG.length].slice(1);
+    return DiceBear.createAvatar(DiceBear.styles[st],{seed:'sw'+s,backgroundColor:[bg],randomizeIds:true}).toString()}}catch(e){}
+  return avatarSvg(seed);
+}
+const newSeed=()=>1+Math.floor(Math.random()*2e9);
+
+
+/* ---------- stato ---------- */
+let S;
+const defPlayers=n=>Array.from({length:n},(_,i)=>({name:'',av:newSeed()}));
+function base(){
+  const p=store.get('players',null);
+  return {screen:'home',players:Array.isArray(p)&&p.length>=3?p:defPlayers(4),nImp:store.get('nImp',1),cat:(c=>WORDS[c]?c:'all')(store.get('cat','all')),hintOn:store.get('hintOn',true),g:null,sheet:null};
+}
+const nm=(i)=>S.players[i].name.trim()||('Giocatore '+(i+1));
+const maxImp=()=>Math.max(1,Math.floor((S.players.length-1)/2));
+function save(){store.set('players',S.players);store.set('nImp',S.nImp);store.set('cat',S.cat);store.set('hintOn',S.hintOn)}
+
+function newGame(){
+  const n=S.players.length,k=Math.min(S.nImp,maxImp());
+  const pool=(S.cat=='all'?CATS:[S.cat]).flatMap(c=>WORDS[c].split(',').map(w=>{const[a,h]=w.replace('!','').split('|');return{c,w:a,h}})); /* scelta uniforme: circa 85% facili, 15% difficili */
+
+  const used=store.get('used',[]);
+  let fresh=pool.filter(p=>!used.includes(p.w));if(!fresh.length)fresh=pool;
+
+  const pick=fresh[rnd(fresh.length)];
+  store.set('used',[...used,pick.w].slice(-200));
+  const imps=shuffle([...Array(n).keys()]).slice(0,k);
+  const civ=[...Array(n).keys()].filter(i=>!imps.includes(i));
+  const starter=civ[rnd(civ.length)]; /* l'impostore non inizia mai */
+  S.g={word:pick.w,hint:pick.h,cat:pick.c,imps,starter,i:0,phase:'pass',out:[],found:[],last:null,winner:null};
+  S.screen='deal';wake();
+}
+
+/* ---------- rendering ---------- */
+const top=(back)=>`<div class="top"><img src="icon.png" alt=""><b>Secret Word</b>${back?`<button data-a="${back}">${back=='home'?'Esci':'Indietro'}</button>`:''}</div>`;
+const avBtn=(i,cls='')=>`<span class="av ${cls}">${avatar(S.players[i].av)}</span>`;
+
+function home(){return `
+  <div class="hero"><img class="wob" src="icon.png" alt="Icona Secret Word: figura incappucciata">
+  <h1>Secret Word</h1><p>Tutti conoscono la parola segreta. Tutti tranne l'impostore.</p></div>
+  <div class="panel"><ol class="steps">
+    <li><i>1</i>Passatevi il telefono e scoprite la carta in segreto.</li>
+    <li><i>2</i>A turno dite una parola collegata a quella segreta.</li>
+    <li><i>3</i>Discutete, votate e smascherate l'impostore.</li></ol></div>
+  <div class="grow"></div>
+  <button class="btn" data-a="setup">Nuova partita</button>
+  <p class="note">Avatar: <a href="https://www.dicebear.com" style="color:inherit">DiceBear</a>. Stili di Ashley Seo, Lisa Wischofsky, Davis Uche, Johan Melin (CC BY 4.0), Pablo Stanley (Bottts) e DiceBear (CC0).</p>`}
+
+function setup(){
+  const n=S.players.length;if(S.nImp>maxImp())S.nImp=maxImp();
+  return top('home')+`
+  <div class="panel"><div class="row"><span class="lab">Giocatori</span>
+    <div class="step"><button data-a="pm" aria-label="Meno giocatori">−</button><span>${n}</span><button data-a="pp" aria-label="Più giocatori">+</button></div></div></div>
+  <div class="panel"><h3>Nomi e avatar</h3><div class="plist">${S.players.map((p,i)=>`
+    <div class="pl"><button class="av" data-a="av" data-i="${i}" aria-label="Cambia avatar">${avatar(p.av)}</button>
+    <input id="n${i}" data-i="${i}" maxlength="16" placeholder="Giocatore ${i+1}" value="${esc(p.name)}" autocomplete="off"></div>`).join('')}</div>
+    <p class="hint">Tocca un avatar per cambiarlo: personaggi, robot ed emoji a sorpresa.</p></div>
+  <div class="panel"><div class="row"><span class="lab">Impostori</span>
+    <div class="step"><button data-a="im" aria-label="Meno impostori">−</button><span>${S.nImp}</span><button data-a="ip" aria-label="Più impostori">+</button></div></div>
+    <p class="hint">Con ${n} giocatori al massimo ${maxImp()}.</p></div>
+  <div class="panel"><div class="row"><span class="lab">Suggerimento per l'impostore</span>
+    <button class="sw" role="switch" aria-checked="${S.hintOn}" data-a="hint" aria-label="Suggerimento per l'impostore"></button></div>
+    <p class="hint">L'impostore vede tra parentesi un indizio vago, che da solo non basta a indovinare la parola.</p></div>
+
+  <div class="panel"><h3>Categorie</h3><label class="sel"><span class="vh">Categoria</span><select id="catsel" data-c="1">
+    <option value="all"${S.cat=='all'?' selected':''}>Tutte le categorie (${CATS.reduce((n,c)=>n+WORDS[c].split(',').length,0)} parole)</option>
+    ${CATS.map(c=>`<option value="${esc(c)}"${S.cat==c?' selected':''}>${esc(c)} (${WORDS[c].split(',').length})</option>`).join('')}</select></label>
+    <p class="hint">Lascia "Tutte le categorie" oppure scegline una sola.</p></div>
+  <button class="btn" data-a="go">Distribuisci le carte</button>`}
+
+function deal(){
+  const g=S.g,i=g.i,n=S.players.length;
+  const prog=`<div class="prog">${S.players.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div>`;
+  if(g.phase=='pass')return top('home')+prog+`<div class="center grow" style="align-content:center">
+    <p class="sub">Passa il telefono a</p>${avBtn(i,'bigav pop')}<h2 class="who">${esc(nm(i))}</h2>
+    <p>Non far vedere lo schermo agli altri!</p></div>
+    <button class="btn" data-a="me">Sono ${esc(nm(i))}, vai</button>`;
+  const isImp=g.imps.includes(i);
+
+  const front=isImp?`<span class="cat">Ruolo</span><div class="word imp">IMPOSTORE</div>${S.hintOn?`<div class="sub">(${esc(g.hint)})</div><p class="hint">Il tuo indizio: usalo per mimetizzarti.</p>`:`<p class="hint">Non conosci la parola: mimetizzati!</p>`}`
+    :`<span class="cat">${esc(g.cat)}</span><div class="word">${esc(g.word)}</div><p class="hint">Non dirla ad alta voce!</p>`;
+  return top('home')+prog+`<div class="center grow">
+    <h2 style="font-size:30px">${esc(nm(i))}</h2>
+    <div class="card" id="card" tabindex="0" aria-label="Tieni premuto per vedere la carta">
+      <div class="back"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div class="big">Tieni premuto</div><p style="margin:0;font-weight:700">Rilascia per nascondere</p></div>
+      <div class="front">${front}</div></div></div>
+    <button class="btn tl" id="next" data-a="next" ${g.seen?'':'disabled'}>${i<n-1?'Nascondi e passa':'Fatto, iniziamo'}</button>`}
+
+function start(){
+  const g=S.g,n=S.players.length,ord=[...Array(n).keys()].map(k=>(g.starter+k)%n);
+  return top('home')+`<div class="center"><p class="sub">Inizia il giro</p>${avBtn(g.starter,'bigav pop')}<h2 class="who">${esc(nm(g.starter))}</h2>
+    <span class="cat">Categoria: ${esc(g.cat)}</span></div>
+    <div class="panel"><h3>Ordine dei turni</h3><div class="order">${ord.map((k,j)=>`<span>${avBtn(k)}<b>${j+1}</b> ${esc(nm(k))}</span>`).join('')}</div>
+    <p class="hint">Ognuno dice una sola parola collegata alla parola segreta. Poi discutete.</p></div>
+    <div class="grow"></div><button class="btn" data-a="vote">Andate al voto</button>`}
+
+function vote(){
+  const g=S.g,left=g.imps.length-g.found.length;
+  return top('home')+`<div class="center"><h2 style="font-size:36px">Chi è l'impostore?</h2>
+    <p style="margin:0">Votate a voce, poi toccate il giocatore più votato.${g.found.length?` Impostori ancora nascosti: <b>${left}</b>.`:''}</p></div>
+    <div class="vgrid">${S.players.map((p,i)=>`<button class="vp ${g.out.includes(i)?'out':''}" data-a="pick" data-i="${i}">${avBtn(i)}${esc(nm(i))}</button>`).join('')}</div>
+    ${S.sheet!=null?`<div class="sheet" data-a="nosheet"><div class="panel pop" data-stop="1">${avBtn(S.sheet,'bigav')}<h3>Eliminare ${esc(nm(S.sheet))}?</h3>
+      <button class="btn" data-a="kill">Sì, rivela il ruolo</button><button class="btn alt" data-a="nosheet">Annulla</button></div></div>`:''}`}
+
+function reveal(){
+  const g=S.g,i=g.last,imp=g.imps.includes(i),allFound=g.found.length==g.imps.length;
+  let msg,btn;
+  if(!imp){msg=`<h2 class="who">Era innocente!</h2><p class="sub">Gli impostori l'hanno fatta franca.</p>`;btn=`<button class="btn" data-a="end" data-w="imp">Vedi il risultato</button>`}
+  else if(!allFound){msg=`<h2 class="who imp">Impostore!</h2><p class="sub">Ma ne manca ancora ${g.imps.length-g.found.length}. Fate un altro giro di parole.</p>`;btn=`<button class="btn" data-a="vote">Altro voto</button>`}
+  else{msg=`<h2 class="who imp">Impostore!</h2><p class="sub">Ultima possibilità: ${g.imps.length>1?'gli impostori provano':'prova'} a indovinare la parola segreta.</p>`;
+    btn=`<button class="btn" data-a="end" data-w="guess">Ha indovinato</button><button class="btn tl" data-a="end" data-w="civ">Non ha indovinato</button>`}
+  return top('home')+`<div class="center grow" style="align-content:center">${avBtn(i,'bigav pop')}<h3 style="font-size:28px">${esc(nm(i))}</h3>${msg}</div>${btn}`}
+
+function end(){
+  const g=S.g,civ=g.winner=='civ';
+  const t={civ:['Vincono i civili!','L\'impostore è stato smascherato.'],imp:['Vince l\'impostore!','Ha ingannato tutti.'],guess:['Vince l\'impostore!','Scoperto, ma ha indovinato la parola.']}[g.winner];
+  return top('home')+`<div class="banner ${civ?'civ':'imp'} pop"><h2>${t[0]}</h2><p style="margin:6px 0 0;font-weight:800">${t[1]}</p></div>
+    <div class="panel center"><span class="cat">${esc(g.cat)}</span><p class="sub" style="margin:0">La parola segreta era</p><div class="word">${esc(g.word)}</div>
+    <p style="margin:0">Indizio dell'impostore: <b>(${esc(g.hint)})</b></p></div>
+    <div class="panel"><h3>${g.imps.length>1?'Gli impostori':'L\'impostore'}</h3><div class="order">${g.imps.map(k=>`<span>${avBtn(k)} ${esc(nm(k))}</span>`).join('')}</div></div>
+    <div class="grow"></div><button class="btn" data-a="again">Nuova parola, stessi giocatori</button><button class="btn alt" data-a="setup">Cambia giocatori</button>`}
+
+function render(){
+  const v={home,setup,deal,start,vote,reveal,end}[S.screen]||home;
+  $('#app').innerHTML=v();bindCard();window.scrollTo(0,0);
+}
+
+/* ---------- carta: tieni premuto ---------- */
+function bindCard(){
+  const c=$('#card');if(!c)return;
+  const on=e=>{e.preventDefault();c.classList.add('show');if(!S.g.seen){S.g.seen=true;$('#next').disabled=false}};
+  const off=()=>c.classList.remove('show');
+  c.addEventListener('pointerdown',on);
+  ['pointerup','pointercancel','pointerleave'].forEach(x=>c.addEventListener(x,off));
+  c.addEventListener('contextmenu',e=>e.preventDefault());
+  c.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter')on(e)});c.addEventListener('keyup',off);
+}
+
+/* ---------- schermo sempre acceso ---------- */
+let lock=null;async function wake(){try{if('wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&S.g)wake()});
+
+/* ---------- azioni ---------- */
+document.addEventListener('change',e=>{if(e.target.id=='catsel'){S.cat=e.target.value;save()}});
+document.addEventListener('input',e=>{const i=e.target.dataset.i;if(e.target.tagName=='INPUT'&&i!=null){S.players[+i].name=e.target.value;save()}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(e.target.closest('[data-stop]')&&!b.closest('[data-stop]'))return;
+  const a=b.dataset.a,g=S.g,n=S.players.length;
+  switch(a){
+    case'home':S.screen='home';S.g=null;S.sheet=null;break;
+    case'setup':S.screen='setup';S.g=null;break;
+    case'pm':if(n>3)S.players.pop();break;
+    case'pp':if(n<20)S.players.push({name:'',av:newSeed()});break;
+    case'im':if(S.nImp>1)S.nImp--;break;
+    case'ip':if(S.nImp<maxImp())S.nImp++;break;
+    case'av':S.players[+b.dataset.i].av=newSeed();break;
+    case'hint':S.hintOn=!S.hintOn;break;
+
+
+
+
+    case'go':newGame();break;
+    case'me':g.phase='card';g.seen=false;break;
+    case'next':if(!g.seen)return;if(g.i<n-1){g.i++;g.phase='pass';g.seen=false}else S.screen='start';break;
+    case'vote':S.screen='vote';S.sheet=null;break;
+    case'pick':S.sheet=+b.dataset.i;break;
+    case'nosheet':S.sheet=null;break;
+    case'kill':{const i=S.sheet;S.sheet=null;g.out.push(i);g.last=i;if(g.imps.includes(i))g.found.push(i);S.screen='reveal';break}
+    case'end':g.winner=b.dataset.w;S.screen='end';break;
+    case'again':newGame();break;
+  }
+  save();render();
+});
+
+/* ---------- avvio (riprende la partita dopo un aggiornamento) ---------- */
+const hot=window.claude?.hot;
+function boot(d){S=Object.assign(base(),d&&d.screen?d:{});render()}
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+/* installazione offline (solo sul sito pubblicato, non nell'anteprima) */
+if('serviceWorker' in navigator&&!window.claude){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+}
+</script>
+</body>
+</html>
