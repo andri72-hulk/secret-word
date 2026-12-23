@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Secret Word</title>
-<meta name="claude:search" content="Secret Word è un gioco di gruppo dell'impostore da giocare passando un solo telefono. Si scelgono i giocatori con avatar cartoon DiceBear, il numero di impostori e la categoria da un menu a tendina, tra oltre 2000 parole in 52 categorie; ognuno scopre in segreto la parola tenendo premuta la carta, mentre l'impostore riceve solo un indizio vago. Grafica colorata da party game, giro di indizi, voto ed esito finale.">
+<meta name="claude:search" content="Secret Word è un gioco di gruppo dell'impostore da giocare passando un solo telefono. Si scelgono i giocatori con avatar cartoon DiceBear, il numero di impostori e la categoria da un menu a tendina, tra oltre 3400 sostantivi in 61 categorie, anche più categorie insieme; ognuno scopre in segreto la parola tenendo premuta la carta, mentre l'impostore riceve solo un indizio vago. Grafica colorata da party game, giro di indizi, voto ed esito finale.">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
@@ -46,21 +46,22 @@ main{max-width:540px;margin:0 auto;padding:16px 16px 32px;display:flex;flex-dire
 .hero p{margin:0;max-width:34ch;font-weight:700}
 .steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .steps li{display:flex;gap:12px;align-items:center;font-weight:700}
-.steps i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font:800 18px "Baloo 2";display:grid;place-items:center;font-style:normal;border:3px solid var(--line)}
+.steps i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font:800 18px "Baloo 2",Nunito,system-ui,sans-serif;display:grid;place-items:center;font-style:normal;border:3px solid var(--line)}
 .row{display:flex;align-items:center;gap:12px}
 .row .lab{flex:1;font-weight:800}
 .step{display:flex;align-items:center;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
-.step button{width:48px;height:48px;border:0;background:var(--card);font:800 26px "Baloo 2"}
-.step span{min-width:52px;text-align:center;font:800 26px "Baloo 2"}
+.step button{width:48px;height:48px;border:0;background:var(--card);font:800 26px "Baloo 2",Nunito,system-ui,sans-serif}
+.step span{min-width:52px;text-align:center;font:800 26px "Baloo 2",Nunito,system-ui,sans-serif}
 .plist{display:grid;gap:10px}
 .pl{display:flex;align-items:center;gap:10px}
 .av{flex:none;border:3px solid var(--line);border-radius:50%;padding:0;background:none;width:52px;height:52px;overflow:hidden;display:block}
 .av svg{display:block;width:100%;height:100%}
-.pl input{flex:1;min-height:50px;font:700 16px Nunito;border:3px solid var(--line);border-radius:14px;padding:0 12px;background:var(--soft);color:var(--ink)}
+.pl input{flex:1;min-height:50px;font:700 16px Nunito,system-ui,sans-serif;border:3px solid var(--line);border-radius:14px;padding:0 12px;background:var(--soft);color:var(--ink)}
 .hint{font-size:14px;color:var(--mute);margin:8px 0 0;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:3px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;background:var(--card);font-weight:800}
 .chip[aria-pressed=true]{background:var(--sup);color:#fff}
+.cats .chip{padding:6px 12px;font-size:15px}.chip small{font-weight:700;opacity:.7;margin-left:2px}
 .sw{width:58px;height:34px;border-radius:999px;border:3px solid var(--line);background:var(--soft);position:relative;flex:none}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--line);transition:.2s}
 .sw[aria-checked=true]{background:var(--sup)}.sw[aria-checked=true]::after{left:27px;background:#fff}
@@ -82,7 +83,7 @@ main{max-width:540px;margin:0 auto;padding:16px 16px 32px;display:flex;flex-dire
 .card .back .big{font-size:30px}
 .card .lock{width:84px;height:84px}
 .cat{background:var(--sup);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;border:3px solid var(--line)}
-.word{font:800 clamp(38px,11vw,58px)/1 "Baloo 2";overflow-wrap:anywhere}
+.word{font:800 clamp(38px,11vw,58px)/1 "Baloo 2",Nunito,system-ui,sans-serif;overflow-wrap:anywhere}
 .imp{color:var(--acc)}
 label.sel{display:block;position:relative}
 label.sel::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:3px solid var(--line);border-bottom:3px solid var(--line);transform:translateY(-70%) rotate(45deg);pointer-events:none}
@@ -90,9 +91,9 @@ select{width:100%;min-height:54px;appearance:none;-webkit-appearance:none;border
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sub{font-weight:800;font-size:20px}
 .order{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.order span{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:800}
+.order>span{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:800}
 .order .av{width:34px;height:34px;border-width:2px}
-.order b{font-family:"Baloo 2"}
+.order b{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .vp{border:3px solid var(--line);border-radius:20px;background:var(--card);padding:12px 8px;display:grid;justify-items:center;gap:6px;font-weight:800;box-shadow:0 4px 0 var(--line);min-height:44px}
 .vp .av{width:72px;height:72px}
@@ -192,33 +193,62 @@ let S;
 const defPlayers=n=>Array.from({length:n},(_,i)=>({name:'',av:newSeed()}));
 function base(){
   const p=store.get('players',null);
-  return {screen:'home',players:Array.isArray(p)&&p.length>=3?p:defPlayers(4),nImp:store.get('nImp',1),cat:(c=>WORDS[c]?c:'all')(store.get('cat','all')),hintOn:store.get('hintOn',true),g:null,sheet:null};
+  let cats=store.get('cats',null);if(!Array.isArray(cats)){const c=store.get('cat','all');cats=WORDS[c]?[c]:[]}
+  return {screen:'home',players:Array.isArray(p)&&p.length>=3?p:defPlayers(4),nImp:store.get('nImp',1),cats:cats.filter(c=>WORDS[c]),hintOn:store.get('hintOn',true),g:null,sheet:null};
 }
 const nm=(i)=>S.players[i].name.trim()||('Giocatore '+(i+1));
 const maxImp=()=>Math.max(1,Math.floor((S.players.length-1)/2));
-function save(){store.set('players',S.players);store.set('nImp',S.nImp);store.set('cat',S.cat);store.set('hintOn',S.hintOn);
+const nWords=c=>WORDS[c].split(',').length;
+const TOT=CATS.reduce((n,c)=>n+nWords(c),0);
+/* rotazione impostori: entro W partite tutti fanno l'impostore almeno una volta */
+const rotWin=(n,k)=>{const c=Math.ceil(n/k);return c+Math.floor(c/2)};
+function save(){store.set('players',S.players);store.set('nImp',S.nImp);store.set('cats',S.cats);store.set('hintOn',S.hintOn);
   /* partita in corso: salvata sul telefono a ogni passaggio, cancellata quando si esce */
   store.set('game',S.g&&S.screen!='home'&&S.screen!='setup'?{screen:S.screen,g:S.g}:null)}
 /* riprende la partita salvata; una carta lasciata aperta torna coperta, per non mostrarla a chi ha il telefono */
 function resume(){const sv=store.get('game',null);if(!sv||!sv.g||!sv.screen)return {};
-  const g=sv.g;if(sv.screen=='deal'){g.phase='pass';g.seen=false}
+  const g=sv.g;if(!Array.isArray(g.ord))g.ord=[...Array(store.get('players',[]).length).keys()];if(sv.screen=='deal'){g.phase='pass';g.seen=false}
   if(!Array.isArray(g.imps)||g.imps.some(i=>i>=store.get('players',[]).length))return {};
   return {screen:sv.screen,g,sheet:null}}
 
 function newGame(){
   const n=S.players.length,k=Math.min(S.nImp,maxImp());
-  const pool=(S.cat=='all'?CATS:[S.cat]).flatMap(c=>WORDS[c].split(',').map(w=>{const[a,h]=w.replace('!','').split('|');return{c,w:a,h}})); /* scelta uniforme: circa 85% facili, 15% difficili */
+  const pool=(S.cats.length?S.cats:CATS).flatMap(c=>WORDS[c].split(',').map(w=>{const[a,h]=w.replace('!','').split('|');return{c,w:a,h}})); /* scelta uniforme: circa 85% facili, 15% difficili */
 
   const used=store.get('used',[]);
   let fresh=pool.filter(p=>!used.includes(p.w));if(!fresh.length)fresh=pool;
 
   const pick=fresh[rnd(fresh.length)];
   store.set('used',[...used,pick.w].slice(-200));
-  const imps=shuffle([...Array(n).keys()]).slice(0,k);
+  const imps=pickImps(n,k);
   const civ=[...Array(n).keys()].filter(i=>!imps.includes(i));
   const starter=civ[rnd(civ.length)]; /* l'impostore non inizia mai */
-  S.g={word:pick.w,hint:pick.h,cat:pick.c,imps,starter,i:0,phase:'pass',out:[],found:[],last:null,winner:null};
+  /* ordine in cui si scopre la carta: mescolato a ogni partita, mai lo stesso primo giocatore di fila */
+  let ord=shuffle([...Array(n).keys()]);const lf=store.get('lastFirst',-1);
+  if(n>1&&ord[0]===lf){const j=1+rnd(n-1);[ord[0],ord[j]]=[ord[j],ord[0]]}
+  store.set('lastFirst',ord[0]);
+  S.g={word:pick.w,hint:pick.h,cat:pick.c,imps,starter,ord,i:0,phase:'pass',out:[],found:[],last:null,winner:null};
   S.screen='deal';wake();
+}
+
+/* sceglie gli impostori: chi non lo è ancora stato nel ciclo ha più probabilità,
+   e quando il tempo stringe viene scelto per forza, così entro rotWin(n,k) partite tocca a tutti */
+function pickImps(n,k){
+  const W=rotWin(n,k);let r=store.get('rot',null);
+  if(!r||r.n!==n||r.k!==k||!Array.isArray(r.pending)||!r.pending.length||r.pending.some(i=>i>=n))r={n,k,pending:[...Array(n).keys()],round:0};
+  const left=Math.max(1,W-r.round);
+  const must=Math.min(k,r.pending.length,Math.max(0,r.pending.length-(left-1)*k));
+  const chosen=shuffle(r.pending).slice(0,must);
+  while(chosen.length<k){
+    const cand=[...Array(n).keys()].filter(i=>!chosen.includes(i));
+    const w=cand.map(i=>r.pending.includes(i)?3:1),tot=w.reduce((a,b)=>a+b,0);
+    let x=Math.random()*tot,j=0;while(x>=w[j]){x-=w[j];j++}
+    chosen.push(cand[j]);
+  }
+  r.pending=r.pending.filter(i=>!chosen.includes(i));r.round++;
+  if(!r.pending.length)r={n,k,pending:[...Array(n).keys()],round:0};
+  store.set('rot',r);
+  return chosen;
 }
 
 /* ---------- rendering ---------- */
@@ -247,20 +277,21 @@ function setup(){
     <p class="hint">Tocca un avatar per cambiarlo: personaggi, robot ed emoji a sorpresa.</p></div>
   <div class="panel"><div class="row"><span class="lab">Impostori</span>
     <div class="step"><button data-a="im" aria-label="Meno impostori">−</button><span>${S.nImp}</span><button data-a="ip" aria-label="Più impostori">+</button></div></div>
-    <p class="hint">Con ${n} giocatori al massimo ${maxImp()}.</p></div>
+    <p class="hint">Con ${n} giocatori al massimo ${maxImp()}. Gli impostori ruotano: entro ${rotWin(n,Math.min(S.nImp,maxImp()))} partite tutti avranno fatto l'impostore almeno una volta.</p></div>
   <div class="panel"><div class="row"><span class="lab">Suggerimento per l'impostore</span>
     <button class="sw" role="switch" aria-checked="${S.hintOn}" data-a="hint" aria-label="Suggerimento per l'impostore"></button></div>
     <p class="hint">L'impostore vede tra parentesi un indizio vago, che da solo non basta a indovinare la parola.</p></div>
 
-  <div class="panel"><h3>Categorie</h3><label class="sel"><span class="vh">Categoria</span><select id="catsel" data-c="1">
-    <option value="all"${S.cat=='all'?' selected':''}>Tutte le categorie (${CATS.reduce((n,c)=>n+WORDS[c].split(',').length,0)} parole)</option>
-    ${CATS.map(c=>`<option value="${esc(c)}"${S.cat==c?' selected':''}>${esc(c)} (${WORDS[c].split(',').length})</option>`).join('')}</select></label>
-    <p class="hint">Lascia "Tutte le categorie" oppure scegline una sola.</p></div>
+  <div class="panel"><h3>Categorie</h3>
+    <p class="hint" style="margin:0 0 10px">${S.cats.length?`${S.cats.length} ${S.cats.length>1?'categorie scelte':'categoria scelta'}`:'Tutte le categorie'} · ${S.cats.length?S.cats.reduce((n,c)=>n+nWords(c),0):TOT} parole</p>
+    <div class="chips cats"><button class="chip" data-a="catall" aria-pressed="${!S.cats.length}">Tutte (${TOT})</button>
+    ${CATS.map(c=>`<button class="chip" data-a="cat" data-c="${esc(c)}" aria-pressed="${S.cats.includes(c)}">${esc(c)} <small>${nWords(c)}</small></button>`).join('')}</div>
+    <p class="hint">Tocca le categorie che vuoi, anche più di una. "Tutte" usa l'intero mazzo.</p></div>
   <button class="btn" data-a="go">Distribuisci le carte</button>`}
 
 function deal(){
-  const g=S.g,i=g.i,n=S.players.length;
-  const prog=`<div class="prog">${S.players.map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div>`;
+  const g=S.g,n=S.players.length,i=g.ord[g.i];
+  const prog=`<div class="prog">${S.players.map((_,k)=>`<i class="${k<g.i?'on':''}"></i>`).join('')}</div>`;
   if(g.phase=='pass')return top('home')+prog+`<div class="center grow" style="align-content:center">
     <p class="sub">Passa il telefono a</p>${avBtn(i,'bigav pop')}<h2 class="who">${esc(nm(i))}</h2>
     <p>Non far vedere lo schermo agli altri!</p></div>
@@ -274,7 +305,7 @@ function deal(){
     <div class="card" id="card" tabindex="0" aria-label="Tieni premuto per vedere la carta">
       <div class="back"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div class="big">Tieni premuto</div><p style="margin:0;font-weight:700">Rilascia per nascondere</p></div>
       <div class="front">${front}</div></div></div>
-    <button class="btn tl" id="next" data-a="next" ${g.seen?'':'disabled'}>${i<n-1?'Nascondi e passa':'Fatto, iniziamo'}</button>`}
+    <button class="btn tl" id="next" data-a="next" ${g.seen?'':'disabled'}>${g.i<n-1?'Nascondi e passa':'Fatto, iniziamo'}</button>`}
 
 function start(){
   const g=S.g,n=S.players.length,ord=[...Array(n).keys()].map(k=>(g.starter+k)%n);
@@ -298,12 +329,13 @@ function reveal(){
   if(!imp){msg=`<h2 class="who">Era innocente!</h2><p class="sub">Gli impostori l'hanno fatta franca.</p>`;btn=`<button class="btn" data-a="end" data-w="imp">Vedi il risultato</button>`}
   else if(!allFound){msg=`<h2 class="who imp">Impostore!</h2><p class="sub">Ma ne manca ancora ${g.imps.length-g.found.length}. Fate un altro giro di parole.</p>`;btn=`<button class="btn" data-a="vote">Altro voto</button>`}
   else{msg=`<h2 class="who imp">Impostore!</h2><p class="sub">Ultima possibilità: ${g.imps.length>1?'gli impostori provano':'prova'} a indovinare la parola segreta.</p>`;
-    btn=`<button class="btn" data-a="end" data-w="guess">Ha indovinato</button><button class="btn tl" data-a="end" data-w="civ">Non ha indovinato</button>`}
+    btn=g.imps.length>1?`<button class="btn" data-a="end" data-w="guess">Hanno indovinato</button><button class="btn tl" data-a="end" data-w="civ">Non hanno indovinato</button>`:`<button class="btn" data-a="end" data-w="guess">Ha indovinato</button><button class="btn tl" data-a="end" data-w="civ">Non ha indovinato</button>`}
   return top('home')+`<div class="center grow" style="align-content:center">${avBtn(i,'bigav pop')}<h3 style="font-size:28px">${esc(nm(i))}</h3>${msg}</div>${btn}`}
 
 function end(){
   const g=S.g,civ=g.winner=='civ';
-  const t={civ:['Vincono i civili!','L\'impostore è stato smascherato.'],imp:['Vince l\'impostore!','Ha ingannato tutti.'],guess:['Vince l\'impostore!','Scoperto, ma ha indovinato la parola.']}[g.winner];
+  const pl=g.imps.length>1;
+  const t={civ:['Vincono i civili!',pl?'Gli impostori sono stati smascherati.':'L\'impostore è stato smascherato.'],imp:[pl?'Vincono gli impostori!':'Vince l\'impostore!',pl?'Hanno ingannato tutti.':'Ha ingannato tutti.'],guess:[pl?'Vincono gli impostori!':'Vince l\'impostore!',pl?'Scoperti, ma hanno indovinato la parola.':'Scoperto, ma ha indovinato la parola.']}[g.winner];
   return top('home')+`<div class="banner ${civ?'civ':'imp'} pop"><h2>${t[0]}</h2><p style="margin:6px 0 0;font-weight:800">${t[1]}</p></div>
     <div class="panel center"><span class="cat">${esc(g.cat)}</span><p class="sub" style="margin:0">La parola segreta era</p><div class="word">${esc(g.word)}</div>
     <p style="margin:0">Indizio dell'impostore: <b>(${esc(g.hint)})</b></p></div>
@@ -313,7 +345,8 @@ function end(){
 function render(){
   save();
   const v={home,setup,deal,start,vote,reveal,end}[S.screen]||home;
-  $('#app').innerHTML=v();bindCard();window.scrollTo(0,0);
+  const y=scrollY,same=render.last===S.screen+(S.g?S.g.i+S.g.phase:'');render.last=S.screen+(S.g?S.g.i+S.g.phase:'');
+  $('#app').innerHTML=v();bindCard();scrollTo(0,same&&S.screen=='setup'?y:0);
 }
 
 /* ---------- carta: tieni premuto ---------- */
@@ -332,7 +365,6 @@ let lock=null;async function wake(){try{if('wakeLock' in navigator&&!lock){lock=
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&S.g)wake()});
 
 /* ---------- azioni ---------- */
-document.addEventListener('change',e=>{if(e.target.id=='catsel'){S.cat=e.target.value;save()}});
 document.addEventListener('input',e=>{const i=e.target.dataset.i;if(e.target.tagName=='INPUT'&&i!=null){S.players[+i].name=e.target.value;save()}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
@@ -347,6 +379,8 @@ document.addEventListener('click',e=>{
     case'ip':if(S.nImp<maxImp())S.nImp++;break;
     case'av':S.players[+b.dataset.i].av=newSeed();break;
     case'hint':S.hintOn=!S.hintOn;break;
+    case'catall':S.cats=[];break;
+    case'cat':{const c=b.dataset.c;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];break}
 
 
 
